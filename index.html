@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing &amp; Malicious URL Detection Engine</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>Phishing &amp; Malicious URL Detector</h1>
+    <p class="sub">Paste a URL. The machine learning model analyses the link text only &mdash; the site is never opened.</p>
+
+    <form method="post" autocomplete="off">
+      <input type="text" name="url" value="{{ url }}" placeholder="e.g. http://paypal.com.secure-login.xyz/verify" required autofocus>
+      <button type="submit">Check URL</button>
+    </form>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+      <section class="result {{ 'bad' if result.verdict == 'MALICIOUS' else 'good' }}">
+        <div class="verdict">
+          {% if result.verdict == 'MALICIOUS' %}&#9888; MALICIOUS / PHISHING{% else %}&#10004; LOOKS SAFE{% endif %}
+        </div>
+        <div class="meta">
+          Risk level: <strong>{{ result.risk_level }}</strong> &nbsp;|&nbsp;
+          Probability malicious: <strong>{{ '%.1f' % (result.malicious_probability * 100) }}%</strong>
+        </div>
+        <div class="bar"><span style="width: {{ result.malicious_probability * 100 }}%"></span></div>
+        <div class="checked">{{ result.url }}</div>
+
+        {% if result.reasons %}
+          <h3>Red flags found</h3>
+          <ul>{% for r in result.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+        {% else %}
+          <p class="none">No obvious red flags in the URL text.</p>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    <footer>
+      Model: {{ model_name }} &middot; Test accuracy: {{ '%.1f' % (accuracy * 100) }}%<br>
+      This is an educational project. A "safe" result is not a guarantee &mdash; stay careful with unknown links.
+    </footer>
+  </main>
+</body>
+</html>

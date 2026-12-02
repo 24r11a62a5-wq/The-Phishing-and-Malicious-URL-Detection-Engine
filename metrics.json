@@ -1,0 +1,44 @@
+{
+  "dataset": "urls.csv",
+  "n_urls": 12000,
+  "n_features": 31,
+  "best_model": "Random Forest",
+  "models": {
+    "Logistic Regression": {
+      "cv_f1_mean": 0.9511,
+      "cv_f1_std": 0.0054,
+      "accuracy": 0.9508,
+      "precision": 0.942,
+      "recall": 0.9608,
+      "f1": 0.9513,
+      "roc_auc": 0.9933
+    },
+    "Decision Tree": {
+      "cv_f1_mean": 0.9625,
+      "cv_f1_std": 0.0044,
+      "accuracy": 0.9617,
+      "precision": 0.964,
+      "recall": 0.9592,
+      "f1": 0.9616,
+      "roc_auc": 0.9861
+    },
+    "Random Forest": {
+      "cv_f1_mean": 0.9717,
+      "cv_f1_std": 0.0044,
+      "accuracy": 0.9729,
+      "precision": 0.9694,
+      "recall": 0.9767,
+      "f1": 0.973,
+      "roc_auc": 0.9981
+    },
+    "Gradient Boosting": {
+      "cv_f1_mean": 0.9694,
+      "cv_f1_std": 0.0065,
+      "accuracy": 0.9671,
+      "precision": 0.9613,
+      "recall": 0.9733,
+      "f1": 0.9673,
+      "roc_auc": 0.9979
+    }
+  }
+}
